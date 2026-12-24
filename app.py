@@ -83,3 +83,5 @@ else:
                     st.rerun()
     elif pwd:
         st.error("Galat Password!")
+data = load()
+st.success(f"Ab tak kul {len(data)} shikayatein aa chuki hain")
