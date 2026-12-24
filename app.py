@@ -67,15 +67,16 @@ else:
     st.subheader("🔐 Admin Panel - Nagar Nigam / Government")
     pwd = st.text_input("Admin Password", type="password")
     if pwd == "admin123":
+            if pwd == "admin123":
         st.success("Admin Login Ho Gaya")
         data = load()
-        st.write(f"Total: *{len(data)}* | Pending: *{sum(1 for d in data if d['status']=='Pending ⏳')}* | Ho Gaya: *{sum(1 for d in data if d['status']=='Ho Gaya ✅')}*")
+        st.write(f"Total: *{len(data)}* | Pending: *{sum(1 for x in data if x.get('status')=='Pending')}*")
         for c in reversed(data):
             with st.container(border=True):
-                st.write(f"#{c.get('id')} - {c.get('name')} | {c.get('ward')} | {c.get('category')}")
+                st.write(f"#{c.get('id')} - {c.get('name')}")
                 st.write(c.get("text"))
-                new_status = st.selectbox(f"Status Badlein - ID {c.get('id')}", ["Pending ⏳","Kaam Chal Raha 🔧","Ho Gaya ✅"], index=["Pending ⏳","Kaam Chal Raha 🔧","Ho Gaya ✅"].index(c.get("status")), key=f"s{c.get('id')}")
-                if st.button(f"Update - ID {c.get('id')}", key=f"b{c.get('id')}"):
+                new_status = st.selectbox(f"Status Badlein - ID {c.get('id')}", ["Pending", "Kaam Chal Raha Hai", "Ho Gaya"], key=f"st{c.get('id')}")
+                if st.button(f"Update - ID {c.get('id')}", key=f"up{c.get('id')}"):
                     for d in data:
                         if d.get("id")==c.get("id"):
                             d["status"]=new_status
@@ -83,6 +84,5 @@ else:
                     st.rerun()
     elif pwd:
         st.error("Galat Password!")
-data = load()
 st.success(f"Ab tak kul {len(data)} shikayatein aa chuki hain")
 st.download_button("Saari Shikayatein Download Karein", json.dumps(data, ensure_ascii=False, indent=2), file_name="shikayatein.json", mime="application/json")
