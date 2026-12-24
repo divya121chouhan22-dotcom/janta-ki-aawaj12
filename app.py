@@ -85,4 +85,4 @@ else:
         st.error("Galat Password!")
 data = load()
 st.success(f"Ab tak kul {len(data)} shikayatein aa chuki hain")
-st.download_button("Saari Shikayatein Download Karein", pd.DataFrame(data).to_csv(index=False).encode("utf-8"), file_name="shikayatein.csv", mime="text/csv")
+st.download_button("Saari Shikayatein Download Karein", json.dumps(data, ensure_ascii=False, indent=2), file_name="shikayatein.json", mime="application/json")
