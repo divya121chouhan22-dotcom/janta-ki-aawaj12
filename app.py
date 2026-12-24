@@ -76,10 +76,6 @@ else:
                 st.write(c.get("text"))
                 new_status = st.selectbox(f"Status Badlein - ID {c.get('id')}", ["Pending ⏳","Kaam Chal Raha 🔧","Ho Gaya ✅"], index=["Pending ⏳","Kaam Chal Raha 🔧","Ho Gaya ✅"].index(c.get("status")), key=f"s{c.get('id')}")
                 if st.button(f"Update - ID {c.get('id')}", key=f"b{c.get('id')}"):
-
-                    data = [d for d in data if d.get('id') != c.get('id')]
-                    save(data)
-                    st.rerun()
                     for d in data:
                         if d.get("id")==c.get("id"):
                             d["status"]=new_status
