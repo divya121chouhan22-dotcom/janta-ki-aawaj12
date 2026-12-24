@@ -4,7 +4,7 @@ from datetime import datetime
 
 st.set_page_config(page_title="Janata Ki Awaaz", layout="centered")
 
-FILE = "complaints.json"
+FILE = "complaints2.json"
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
