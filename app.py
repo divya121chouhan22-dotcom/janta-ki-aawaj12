@@ -85,3 +85,4 @@ else:
         st.error("Galat Password!")
 data = load()
 st.success(f"Ab tak kul {len(data)} shikayatein aa chuki hain")
+st.download_button("Saari Shikayatein Download Karein", data.to_csv(index=False), "shikayatein.csv")
